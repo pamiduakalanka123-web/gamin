@@ -1,0 +1,702 @@
+
+# Create the three separate files for the gaming website
+# First, let's create the directory structure
+import os
+
+output_dir = "/mnt/agents/output/zeroxcheat"
+os.makedirs(output_dir, exist_ok=True)
+
+# index.html
+html_content = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZEROX x CHEAT | Free Fire Sensitivity & HUD Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-container">
+            <div class="loader-ring"></div>
+            <div class="loader-text">ZEROX x CHEAT</div>
+            <div class="loader-subtext">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-zero">ZEROX</span>
+                <span class="logo-x">x</span>
+                <span class="logo-cheat">CHEAT</span>
+            </a>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#sensitivity" class="nav-link"><i class="fas fa-crosshairs"></i> Sensitivity</a></li>
+                <li><a href="#hud" class="nav-link"><i class="fas fa-layer-group"></i> HUD Codes</a></li>
+                <li><a href="#blog" class="nav-link"><i class="fas fa-newspaper"></i> Blog</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home / Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg">
+            <div class="grid-overlay"></div>
+            <div class="particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge reveal">
+                <i class="fas fa-fire"></i> Free Fire Gaming Hub
+            </div>
+            <h1 class="hero-title reveal">
+                <span class="glitch" data-text="ZEROX">ZEROX</span>
+                <span class="hero-x">x</span>
+                <span class="glitch" data-text="CHEAT">CHEAT</span>
+            </h1>
+            <p class="hero-subtitle reveal">Best Free Fire Sensitivity & HUD Settings</p>
+            <p class="hero-desc reveal">Dominate the battlefield with pro-level sensitivity codes, custom HUD layouts, and expert gaming tips optimized for every device.</p>
+            <div class="hero-buttons reveal">
+                <a href="#sensitivity" class="btn btn-primary neon-glow">
+                    <i class="fas fa-crosshairs"></i> Get Sensitivity
+                </a>
+                <a href="#hud" class="btn btn-secondary neon-glow-blue">
+                    <i class="fas fa-layer-group"></i> HUD Codes
+                </a>
+                <a href="https://www.youtube.com/@GAMINGZEROX-m4q" target="_blank" class="btn btn-youtube neon-glow-red">
+                    <i class="fab fa-youtube"></i> Join YouTube
+                </a>
+            </div>
+            <div class="hero-stats reveal">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="50000">0</span>
+                    <span class="stat-label">Subscribers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="200">0</span>
+                    <span class="stat-label">Sensitivity Codes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="150">0</span>
+                    <span class="stat-label">HUD Layouts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="1000">0</span>
+                    <span class="stat-label">Happy Gamers</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-header reveal">
+            <span class="section-tag">WHAT WE OFFER</span>
+            <h2 class="section-title">Gaming <span class="highlight">Features</span></h2>
+            <p class="section-desc">Everything you need to become a Free Fire pro player</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <h3>Free Fire Sensitivity</h3>
+                <p>Pro-tested sensitivity settings for all weapons. Customized for different devices and play styles to give you the perfect aim.</p>
+                <a href="#sensitivity" class="feature-link">Explore Codes <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <h3>HUD Codes</h3>
+                <p>Optimized HUD layouts designed by top players. Copy-paste codes to instantly upgrade your in-game interface.</p>
+                <a href="#hud" class="feature-link">Get Codes <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3>Gaming Tips</h3>
+                <p>Expert strategies, map guides, character combos, and advanced techniques to dominate every match.</p>
+                <a href="#blog" class="feature-link">Read Tips <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Device Optimization</h3>
+                <p>Device-specific settings and performance tweaks to ensure smooth gameplay on any smartphone.</p>
+                <a href="#blog" class="feature-link">Optimize <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sensitivity Codes Section -->
+    <section id="sensitivity" class="sensitivity-section">
+        <div class="section-header reveal">
+            <span class="section-tag">PRO SETTINGS</span>
+            <h2 class="section-title">Sensitivity <span class="highlight">Codes</span></h2>
+            <p class="section-desc">Copy these pro-tested sensitivity settings for the ultimate aim</p>
+        </div>
+        <div class="sensitivity-tabs reveal">
+            <button class="tab-btn active" data-tab="general">General</button>
+            <button class="tab-btn" data-tab="red-dot">Red Dot</button>
+            <button class="tab-btn" data-tab="scope2x">2x Scope</button>
+            <button class="tab-btn" data-tab="scope4x">4x Scope</button>
+            <button class="tab-btn" data-tab="sniper">Sniper</button>
+        </div>
+        <div class="sensitivity-content">
+            <!-- General Tab -->
+            <div class="tab-panel active" id="general">
+                <div class="sensitivity-grid">
+                    <div class="sens-card reveal">
+                        <div class="sens-header">
+                            <span class="sens-badge pro">PRO</span>
+                            <h3>All-Rounder Setup</h3>
+                        </div>
+                        <div class="sens-values">
+                            <div class="sens-row">
+                                <span>General</span><span class="sens-val">95</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>Red Dot</span><span class="sens-val">90</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>2x Scope</span><span class="sens-val">85</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>4x Scope</span><span class="sens-val">75</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>AWM Scope</span><span class="sens-val">60</span>
+                            </div>
+                        </div>
+                        <button class="copy-btn" data-code="GEN-95-90-85-75-60">
+                            <i class="fas fa-copy"></i> Copy Code
+                        </button>
+                    </div>
+                    <div class="sens-card reveal">
+                        <div class="sens-header">
+                            <span class="sens-badge elite">ELITE</span>
+                            <h3>Close Combat</h3>
+                        </div>
+                        <div class="sens-values">
+                            <div class="sens-row">
+                                <span>General</span><span class="sens-val">100</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>Red Dot</span><span class="sens-val">95</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>2x Scope</span><span class="sens-val">80</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>4x Scope</span><span class="sens-val">70</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>AWM Scope</span><span class="sens-val">55</span>
+                            </div>
+                        </div>
+                        <button class="copy-btn" data-code="CC-100-95-80-70-55">
+                            <i class="fas fa-copy"></i> Copy Code
+                        </button>
+                    </div>
+                    <div class="sens-card reveal">
+                        <div class="sens-header">
+                            <span class="sens-badge master">MASTER</span>
+                            <h3>Long Range</h3>
+                        </div>
+                        <div class="sens-values">
+                            <div class="sens-row">
+                                <span>General</span><span class="sens-val">85</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>Red Dot</span><span class="sens-val">80</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>2x Scope</span><span class="sens-val">75</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>4x Scope</span><span class="sens-val">65</span>
+                            </div>
+                            <div class="sens-row">
+                                <span>AWM Scope</span><span class="sens-val">50</span>
+                            </div>
+                        </div>
+                        <button class="copy-btn" data-code="LR-85-80-75-65-50">
+                            <i class="fas fa-copy"></i> Copy Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Red Dot Tab -->
+            <div class="tab-panel" id="red-dot">
+                <div class="sensitivity-grid">
+                    <div class="sens-card reveal">
+                        <div class="sens-header">
+                            <span class="sens-badge pro">PRO</span>
+                            <h3>SMG Rush</h3>
+                        </div>
+                        <div class="sens-values">
+                            <div class="sens-row"><span>General</span><span class="sens-val">100</span></div>
+                            <div class="sens-row"><span>Red Dot</span><span class="sens-val">98</span></div>
+                            <div class="sens-row"><span>2x Scope</span><span class="sens-val">85</span></div>
+                            <div class="sens-row"><span>4x Scope</span><span class="sens-val">70</span></div>
+                            <div class="sens-row"><span>AWM Scope</span><span class="sens-val">55</span></div>
+                        </div>
+                        <button class="copy-btn" data-code="SMG-100-98-85-70-55"><i class="fas fa-copy"></i> Copy Code</button>
+                    </div>
+                    <div class="sens-card reveal">
+                        <div class="sens-header">
+                            <span class="sens-badge elite">ELITE</span>
+                            <h3>Shotgun Pro</h3>
+                        </div>
+                        <div class="sens-values">
+                            <div class="sens-row"><span>General</span><span class="sens-val">100</span></div>
+                            <div class="sens-row"><span>Red Dot</span><span class="sens-val">100</span></div>
+                            <div class="sens-row"><span>2x Scope</span><span class="sens-val">80</span></div>
+                            <div class="sens-row"><span>4x Scope</span><span class="sens-val">65</span></div>
+                            <div class="sens-row"><span>AWM Scope</span><span class="sens-val">50</span></div>
+                        </div>
+                        <button class="copy-btn" data-code="SG-100-100-80-65-50"><i class="fas fa-copy"></i> Copy Code</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 2x Scope Tab -->
+            <div class="tab-panel" id="scope2x">
+                <div class="sensitivity-grid">
+                    <div class="sens-card reveal">
+                        <div class="sens-header">
+                            <span class="sens-badge pro">PRO</span>
+                            <h3>AR Balanced</h3>
+                        </div>
+                        <div class="sens-values">
+                            <div class="sens-row"><span>General</span><span class="sens-val">92</span></div>
+                            <div class="sens-row"><span>Red Dot</span><span class="sens-val">88</span></div>
+                            <div class="sens-row"><span>2x Scope</span><span class="sens-val">82</span></div>
+                            <div class="sens-row"><span>4x Scope</span><span class="sens-val">72</span></div>
+                            <div class="sens-row"><span>AWM Scope</span><span class="sens-val">58</span></div>
+                        </div>
+                        <button class="copy-btn" data-code="AR-92-88-82-72-58"><i class="fas fa-copy"></i> Copy Code</button>
+                    </div>
+                </div>
+            </div>
+            <!-- 4x Scope Tab -->
+            <div class="tab-panel" id="scope4x">
+                <div class="sensitivity-grid">
+                    <div class="sens-card reveal">
+                        <div class="sens-header">
+                            <span class="sens-badge master">MASTER</span>
+                            <h3>DMR Specialist</h3>
+                        </div>
+                        <div class="sens-values">
+                            <div class="sens-row"><span>General</span><span class="sens-val">88</span></div>
+                            <div class="sens-row"><span>Red Dot</span><span class="sens-val">82</span></div>
+                            <div class="sens-row"><span>2x Scope</span><span class="sens-val">78</span></div>
+                            <div class="sens-row"><span>4x Scope</span><span class="sens-val">68</span></div>
+                            <div class="sens-row"><span>AWM Scope</span><span class="sens-val">52</span></div>
+                        </div>
+                        <button class="copy-btn" data-code="DMR-88-82-78-68-52"><i class="fas fa-copy"></i> Copy Code</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Sniper Tab -->
+            <div class="tab-panel" id="sniper">
+                <div class="sensitivity-grid">
+                    <div class="sens-card reveal">
+                        <div class="sens-header">
+                            <span class="sens-badge master">MASTER</span>
+                            <h3>AWM God</h3>
+                        </div>
+                        <div class="sens-values">
+                            <div class="sens-row"><span>General</span><span class="sens-val">80</span></div>
+                            <div class="sens-row"><span>Red Dot</span><span class="sens-val">75</span></div>
+                            <div class="sens-row"><span>2x Scope</span><span class="sens-val">70</span></div>
+                            <div class="sens-row"><span>4x Scope</span><span class="sens-val">60</span></div>
+                            <div class="sens-row"><span>AWM Scope</span><span class="sens-val">45</span></div>
+                        </div>
+                        <button class="copy-btn" data-code="AWM-80-75-70-60-45"><i class="fas fa-copy"></i> Copy Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HUD Codes Section -->
+    <section id="hud" class="hud-section">
+        <div class="section-header reveal">
+            <span class="section-tag">CUSTOM LAYOUTS</span>
+            <h2 class="section-title">HUD <span class="highlight">Codes</span></h2>
+            <p class="section-desc">Import these codes to instantly upgrade your in-game HUD</p>
+        </div>
+        <div class="hud-grid">
+            <div class="hud-card reveal">
+                <div class="hud-preview">
+                    <div class="hud-layout">
+                        <div class="hud-element fire-btn"></div>
+                        <div class="hud-element aim-btn"></div>
+                        <div class="hud-element jump-btn"></div>
+                        <div class="hud-element crouch-btn"></div>
+                        <div class="hud-element map"></div>
+                        <div class="hud-element weapon"></div>
+                    </div>
+                </div>
+                <div class="hud-info">
+                    <span class="hud-badge">4 FINGER</span>
+                    <h3>Pro Claw Layout</h3>
+                    <p>Optimized 4-finger claw setup for fast reactions and precise control.</p>
+                    <div class="hud-code-box">
+                        <code>6874-2993-7731-9502-163</code>
+                        <button class="copy-btn" data-code="6874-2993-7731-9502-163"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-card reveal">
+                <div class="hud-preview">
+                    <div class="hud-layout hud-layout-2">
+                        <div class="hud-element fire-btn"></div>
+                        <div class="hud-element aim-btn"></div>
+                        <div class="hud-element jump-btn"></div>
+                        <div class="hud-element crouch-btn"></div>
+                        <div class="hud-element map"></div>
+                        <div class="hud-element weapon"></div>
+                    </div>
+                </div>
+                <div class="hud-info">
+                    <span class="hud-badge">3 FINGER</span>
+                    <h3>Balanced Layout</h3>
+                    <p>Perfect 3-finger setup for balanced gameplay and easy learning.</p>
+                    <div class="hud-code-box">
+                        <code>7283-1992-8834-1205-742</code>
+                        <button class="copy-btn" data-code="7283-1992-8834-1205-742"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-card reveal">
+                <div class="hud-preview">
+                    <div class="hud-layout hud-layout-3">
+                        <div class="hud-element fire-btn"></div>
+                        <div class="hud-element aim-btn"></div>
+                        <div class="hud-element jump-btn"></div>
+                        <div class="hud-element crouch-btn"></div>
+                        <div class="hud-element map"></div>
+                        <div class="hud-element weapon"></div>
+                    </div>
+                </div>
+                <div class="hud-info">
+                    <span class="hud-badge">5 FINGER</span>
+                    <h3>God Hand Layout</h3>
+                    <p>Advanced 5-finger setup for maximum control and pro-level gameplay.</p>
+                    <div class="hud-code-box">
+                        <code>8934-5521-0098-3341-887</code>
+                        <button class="copy-btn" data-code="8934-5521-0098-3341-887"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-card reveal">
+                <div class="hud-preview">
+                    <div class="hud-layout hud-layout-4">
+                        <div class="hud-element fire-btn"></div>
+                        <div class="hud-element aim-btn"></div>
+                        <div class="hud-element jump-btn"></div>
+                        <div class="hud-element crouch-btn"></div>
+                        <div class="hud-element map"></div>
+                        <div class="hud-element weapon"></div>
+                    </div>
+                </div>
+                <div class="hud-info">
+                    <span class="hud-badge">2 FINGER</span>
+                    <h3>Beginner Friendly</h3>
+                    <p>Simple 2-finger layout for new players transitioning to competitive.</p>
+                    <div class="hud-code-box">
+                        <code>5567-2210-8843-9901-445</code>
+                        <button class="copy-btn" data-code="5567-2210-8843-9901-445"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-header reveal">
+            <span class="section-tag">VISUALS</span>
+            <h2 class="section-title">Gaming <span class="highlight">Gallery</span></h2>
+            <p class="section-desc">Stunning Free Fire visuals and gaming moments</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large reveal">
+                <div class="gallery-img" style="background: linear-gradient(135deg, #1a0a0a 0%, #2d0a0a 50%, #0a0a1a 100%);">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-trophy"></i>
+                        <h3>BOOYAH! Victory</h3>
+                        <p>Dominate the battlefield</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <div class="gallery-img" style="background: linear-gradient(135deg, #0a0a1a 0%, #0a1a2a 50%, #001a0a 100%);">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-crosshairs"></i>
+                        <h3>Headshot King</h3>
+                        <p>Precision aiming</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <div class="gallery-img" style="background: linear-gradient(135deg, #1a0a1a 0%, #2a0a1a 50%, #1a0a0a 100%);">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-fire"></i>
+                        <h3>Rampage Mode</h3>
+                        <p>Unstoppable force</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <div class="gallery-img" style="background: linear-gradient(135deg, #0a1a0a 0%, #0a2a1a 50%, #001a1a 100%);">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Survival Expert</h3>
+                        <p>Outlast everyone</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item reveal">
+                <div class="gallery-img" style="background: linear-gradient(135deg, #1a1a0a 0%, #2a2a0a 50%, #1a0a1a 100%);">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Speed Demon</h3>
+                        <p>Fast & furious</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/News Section -->
+    <section id="blog" class="blog-section">
+        <div class="section-header reveal">
+            <span class="section-tag">LATEST UPDATES</span>
+            <h2 class="section-title">Gaming <span class="highlight">Blog</span></h2>
+            <p class="section-desc">Stay updated with the latest Free Fire news, tips, and strategies</p>
+        </div>
+        <div class="blog-grid">
+            <article class="blog-card featured reveal">
+                <div class="blog-image" style="background: linear-gradient(135deg, #0a0a2a 0%, #1a0a2a 100%);">
+                    <span class="blog-tag">FEATURED</span>
+                    <div class="blog-date"><i class="fas fa-calendar"></i> July 10, 2026</div>
+                </div>
+                <div class="blog-content">
+                    <h3>Free Fire OB45 Update: Everything You Need to Know</h3>
+                    <p>The latest OB45 update brings new characters, weapons, and map changes. Learn how to adapt your sensitivity settings for the new meta and dominate the ranked season.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="blog-card reveal">
+                <div class="blog-image" style="background: linear-gradient(135deg, #2a0a0a 0%, #1a0a0a 100%);">
+                    <span class="blog-tag">TIPS</span>
+                    <div class="blog-date"><i class="fas fa-calendar"></i> July 8, 2026</div>
+                </div>
+                <div class="blog-content">
+                    <h3>5 Pro Tips to Improve Your Headshot Rate</h3>
+                    <p>Master these 5 essential techniques used by top Free Fire players to consistently land headshots and climb the ranked ladder faster.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="blog-card reveal">
+                <div class="blog-image" style="background: linear-gradient(135deg, #0a2a0a 0%, #0a1a0a 100%);">
+                    <span class="blog-tag">GUIDE</span>
+                    <div class="blog-date"><i class="fas fa-calendar"></i> July 5, 2026</div>
+                </div>
+                <div class="blog-content">
+                    <h3>Best Device Settings for Low-End Phones</h3>
+                    <p>Optimize your Android device for smooth Free Fire gameplay with these proven settings and configurations for budget smartphones.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            <article class="blog-card reveal">
+                <div class="blog-image" style="background: linear-gradient(135deg, #1a1a0a 0%, #2a1a0a 100%);">
+                    <span class="blog-tag">NEWS</span>
+                    <div class="blog-date"><i class="fas fa-calendar"></i> July 3, 2026</div>
+                </div>
+                <div class="blog-content">
+                    <h3>New Character Skills Breakdown: Who to Pick?</h3>
+                    <p>Analyze the latest character releases and find out which skill combinations work best for your playstyle in the current meta.</p>
+                    <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header reveal">
+            <span class="section-tag">GET IN TOUCH</span>
+            <h2 class="section-title">Contact <span class="highlight">Us</span></h2>
+            <p class="section-desc">Have questions? Reach out to the ZEROX x CHEAT team</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h3>YouTube Channel</h3>
+                    <p>Subscribe for daily Free Fire content, sensitivity guides, and live gameplay.</p>
+                    <a href="https://www.youtube.com/@GAMINGZEROX-m4q" target="_blank" class="contact-link">
+                        <i class="fab fa-youtube"></i> @GAMINGZEROX-m4q
+                    </a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email Us</h3>
+                    <p>Send us your questions, feedback, or collaboration requests.</p>
+                    <a href="mailto:zeroxcheat@gmail.com" class="contact-link">
+                        <i class="fas fa-envelope"></i> zeroxcheat@gmail.com
+                    </a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community</h3>
+                    <p>Join our growing community of Free Fire players and share your setups.</p>
+                    <span class="contact-link">
+                        <i class="fas fa-users"></i> 50K+ Members
+                    </span>
+                </div>
+            </div>
+            <div class="contact-form-wrapper reveal">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+                        <select id="subject" name="subject">
+                            <option value="general">General Inquiry</option>
+                            <option value="sensitivity">Sensitivity Help</option>
+                            <option value="hud">HUD Code Issue</option>
+                            <option value="collab">Collaboration</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment"></i> Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary neon-glow form-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="#home" class="footer-logo">
+                    <span class="logo-zero">ZEROX</span>
+                    <span class="logo-x">x</span>
+                    <span class="logo-cheat">CHEAT</span>
+                </a>
+                <p>Your ultimate destination for Free Fire sensitivity codes, HUD layouts, and pro gaming tips. Level up your gameplay today.</p>
+                <div class="footer-social">
+                    <a href="https://www.youtube.com/@GAMINGZEROX-m4q" target="_blank" class="social-link youtube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="social-link discord">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="#" class="social-link instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#sensitivity"><i class="fas fa-chevron-right"></i> Sensitivity</a></li>
+                        <li><a href="#hud"><i class="fas fa-chevron-right"></i> HUD Codes</a></li>
+                        <li><a href="#blog"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Sensitivity Guide</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> HUD Tutorial</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Device Settings</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Tips & Tricks</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Report Issue</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright &copy; 2026 ZEROX x CHEAT. All Rights Reserved.</p>
+            <p class="footer-credit">Made with <i class="fas fa-heart"></i> for Free Fire Gamers</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>'''
+
+with open(f"{output_dir}/index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html created successfully!")
+print(f"Size: {len(html_content)} characters")
